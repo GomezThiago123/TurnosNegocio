@@ -1,0 +1,102 @@
+// Este schema es la traducción directa de docs/MODELO_DE_DATOS.md a Prisma.
+// Si algo no coincide entre ese documento y este archivo, el documento se
+// actualiza para reflejar el código (o viceversa) — no deberían divergir.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  CLIENTE
+  DUENO
+}
+
+enum EstadoTurno {
+  CONFIRMADO
+  CANCELADO
+  COMPLETADO
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  passwordHash String
+  rol          Rol
+  createdAt    DateTime @default(now())
+
+  // Turnos que este usuario reservó como cliente.
+  turnosComoCliente Turno[] @relation("TurnosDelCliente")
+  // Turnos que este usuario canceló (puede ser el propio cliente o el dueño).
+  turnosCancelados  Turno[] @relation("TurnosCanceladosPor")
+}
+
+model Servicio {
+  id              Int      @id @default(autoincrement())
+  nombre          String
+  duracionMinutos Int
+  precio          Float?
+  // Soft delete: un servicio "inactivo" no aparece para sacar turnos nuevos,
+  // pero se conserva porque turnos históricos lo referencian.
+  activo          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  turnos Turno[]
+}
+
+// Plantilla semanal recurrente: "todos los lunes de 09:00 a 13:00". No
+// referencia una fecha de calendario concreta — para eso está Bloqueo.
+model HorarioAtencion {
+  id         Int    @id @default(autoincrement())
+  diaSemana  Int // 0 = domingo … 6 = sábado (igual que Date#getDay() en JS)
+  horaInicio String // "HH:mm"
+  horaFin    String // "HH:mm"
+}
+
+// Excepción puntual a HorarioAtencion: feriados, ausencias, cierres
+// anticipados un día concreto.
+model Bloqueo {
+  id          Int      @id @default(autoincrement())
+  fechaInicio DateTime
+  fechaFin    DateTime
+  motivo      String?
+}
+
+model Turno {
+  id         Int @id @default(autoincrement())
+  clienteId  Int
+  servicioId Int
+
+  cliente  Usuario  @relation("TurnosDelCliente", fields: [clienteId], references: [id])
+  servicio Servicio @relation(fields: [servicioId], references: [id])
+
+  fechaInicio DateTime
+  // Persistida (no derivada) para poder validar superposición con un WHERE
+  // directo en SQL, sin joins. Ver decisión (a) en docs/MODELO_DE_DATOS.md.
+  fechaFin    DateTime
+
+  // "Foto" de la duración/precio del servicio al momento de reservar, para
+  // que editar el servicio después no altere turnos ya tomados. Ver
+  // decisión (b) en docs/MODELO_DE_DATOS.md.
+  duracionMinutosSnapshot Int
+  precioSnapshot          Float?
+
+  // Ver decisión (c): estado en vez de borrar, para conservar el historial.
+  estado EstadoTurno @default(CONFIRMADO)
+
+  canceladoPorId Int?
+  canceladoPor   Usuario? @relation("TurnosCanceladosPor", fields: [canceladoPorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Acelera tanto el chequeo de superposición (rango de fechas) como el
+  // listado de "mis turnos" de un cliente.
+  @@index([fechaInicio, fechaFin])
+  @@index([clienteId])
+}
