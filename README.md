@@ -1,237 +1,150 @@
 # TurnosNegocio
 
-Sistema de gestión de turnos para pequeños y medianos negocios.
+Sistema de gestión de turnos para una peluquería — trabajo práctico
+universitario.
 
-TurnosNegocio busca solucionar un problema común en negocios que trabajan con citas: la organización de turnos mediante WhatsApp, llamadas o anotaciones manuales, que puede generar horarios superpuestos, cancelaciones olvidadas y pérdida de tiempo.
+TurnosNegocio resuelve un problema cotidiano: la organización de turnos por
+WhatsApp, llamadas o agendas físicas, que genera horarios superpuestos,
+cancelaciones mal registradas y pérdida de tiempo administrativo.
 
-## Problema
+> Este repo arrancó con una idea más amplia (SaaS multi-negocio, ver
+> [Posible evolución futura](#posible-evolución-futura) al final). Lo que
+> hay **implementado hoy** es un alcance acotado a propósito para este TP.
 
-Muchos negocios gestionan sus turnos de manera manual:
+## Alcance de este TP
 
-* Mensajes de WhatsApp.
-* Llamadas telefónicas.
-* Agendas físicas.
-* Hojas de cálculo.
-* Anotaciones dispersas.
+- **Solo turnos.** No hay stock, caja ni facturación (los servicios tienen
+  un precio informativo, sin cobro real).
+- **Una sola peluquería, un solo profesional atendiendo.** Sin múltiples
+  empleados ni sucursales.
+- **Dos roles**: cliente y dueño/a, con autenticación simple (email +
+  contraseña).
 
-Esto puede provocar:
+## Roles
 
-* Turnos superpuestos.
-* Clientes olvidados.
-* Cancelaciones mal registradas.
-* Dificultad para consultar el historial.
-* Pérdida de tiempo administrativo.
+**Cliente** — ver servicios con su duración, ver horarios disponibles según
+el servicio elegido, sacar un turno, cancelar/reprogramar sus propios
+turnos, ver su próximo turno y su historial.
 
-## Solución
-
-TurnosNegocio centraliza la gestión de turnos y clientes en una única plataforma.
-
-El negocio puede administrar sus reservas desde un panel y mantener organizada toda la información de sus clientes.
-
-## Funcionalidades
-
-### Gestión de turnos
-
-* Crear turnos.
-* Modificar turnos.
-* Cancelar turnos.
-* Consultar turnos por día.
-* Visualizar horarios disponibles.
-* Evitar superposición de turnos.
-
-### Gestión de clientes
-
-* Registrar clientes.
-* Consultar información de clientes.
-* Ver historial de turnos.
-* Mantener los datos centralizados.
-
-### Recordatorios
-
-El sistema puede enviar recordatorios automáticos para reducir la cantidad de clientes que olvidan sus turnos.
-
-### Historial
-
-Permite consultar:
-
-* Turnos anteriores.
-* Cancelaciones.
-* Clientes frecuentes.
-* Historial de atención.
-
-### Panel de administración
-
-El dueño del negocio puede visualizar:
-
-* Turnos del día.
-* Próximos turnos.
-* Clientes.
-* Cancelaciones.
-* Horarios disponibles.
-* Estadísticas.
-
-### Estadísticas
-
-El sistema puede mostrar información como:
-
-* Cantidad de turnos.
-* Turnos cancelados.
-* Clientes nuevos.
-* Clientes recurrentes.
-* Horarios con mayor demanda.
-
-## Público objetivo
-
-TurnosNegocio está pensado principalmente para pequeños y medianos negocios que trabajan con reservas.
-
-Algunos ejemplos:
-
-* Peluquerías.
-* Barberías.
-* Tatuadores.
-* Kinesiólogos.
-* Consultorios.
-* Centros de estética.
-* Talleres.
-* Estudios profesionales.
-* Gimnasios.
-* Otros negocios basados en turnos.
-
-## Objetivo del proyecto
-
-El objetivo de TurnosNegocio es ofrecer una alternativa simple y centralizada para administrar turnos, reduciendo el trabajo manual y los errores derivados de gestionar reservas mediante diferentes medios.
-
-## Modelo de negocio
-
-TurnosNegocio puede ofrecerse como un servicio SaaS.
-
-El negocio podría pagar una suscripción mensual para utilizar la plataforma.
-
-### Ejemplo
-
-**Plan Básico**
-
-* Gestión de turnos.
-* Gestión de clientes.
-* Calendario.
-* Historial.
-
-**Plan Profesional**
-
-* Todo lo anterior.
-* Recordatorios automáticos.
-* Estadísticas.
-* Mayor cantidad de usuarios.
-
-**Plan Premium**
-
-* Todas las funciones.
-* Personalización.
-* Soporte prioritario.
-* Funciones avanzadas.
-
-## Tecnologías
-
-La tecnología utilizada puede adaptarse a las necesidades del proyecto.
-
-Una posible arquitectura:
-
-### Frontend
-
-* React
-* Vite
-
-### Backend
-
-* Node.js
-* Express
-
-### Base de datos
-
-* MySQL
-
-### Otros
-
-* REST API
-* JWT para autenticación
-* Git
-* GitHub
+**Dueño/a** — configurar los servicios (nombre, duración, precio opcional),
+definir días y horarios de atención, ver la agenda (día/semana) con todos
+los turnos, cancelar/reprogramar el turno de cualquier cliente, bloquear
+horarios (feriados, ausencias).
 
 ## Arquitectura
 
-```text
-                ┌─────────────────┐
-                │    Cliente      │
-                └────────┬────────┘
-                         │
-                         ▼
-                ┌─────────────────┐
-                │    Frontend     │
-                │ React + Vite    │
-                └────────┬────────┘
-                         │
-                         ▼
-                ┌─────────────────┐
-                │     Backend     │
-                │ Node + Express  │
-                └────────┬────────┘
-                         │
-                         ▼
-                ┌─────────────────┐
-                │    MySQL DB     │
-                └─────────────────┘
-```
-
-## Ejemplo de funcionamiento
-
-Un cliente quiere reservar un turno.
+Monorepo (npm workspaces) con backend + dos frontends que comparten tipos,
+validaciones y la lógica de disponibilidad a través de un paquete común, de
+forma que sea imposible que las dos apps calculen la disponibilidad de
+manera distinta.
 
 ```text
-Cliente
-   ↓
-Selecciona servicio
-   ↓
-Selecciona fecha
-   ↓
-Selecciona horario disponible
-   ↓
-Ingresa sus datos
-   ↓
-Confirma el turno
-   ↓
-TurnosNegocio registra la reserva
-   ↓
-El negocio recibe la información
+┌──────────────┐      ┌──────────────┐
+│   Desktop     │      │    Mobile     │
+│ Electron+Vite │      │ React Native  │
+│    (React)    │      │    (Expo)     │
+└───────┬──────┘      └──────┬───────┘
+        │      HTTP/JSON      │
+        └──────────┬──────────┘
+                    ▼
+           ┌─────────────────┐
+           │   Backend API    │
+           │ Node + Express   │
+           │     Prisma       │
+           └────────┬─────────┘
+                    ▼
+              ┌───────────┐
+              │  SQLite    │
+              └───────────┘
+
+   packages/desktop y packages/mobile importan directamente
+   packages/shared (tipos, validaciones zod, cálculo de
+   disponibilidad, cliente HTTP tipado) — sin build de por medio.
 ```
 
-## Futuras funcionalidades
+Detalle completo de decisiones en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
+y [docs/MODELO_DE_DATOS.md](docs/MODELO_DE_DATOS.md).
 
-Algunas funcionalidades que podrían agregarse:
+## Estructura del repo
 
-* Integración con WhatsApp.
-* Recordatorios por WhatsApp.
-* Recordatorios por email.
-* Pagos online.
-* Reservas desde un link público.
-* Código QR para reservar.
-* Múltiples empleados.
-* Múltiples sucursales.
-* Diferentes servicios y precios.
-* Sistema de calificaciones.
-* Lista de espera.
-* Aplicación móvil.
-* Estadísticas avanzadas.
+```text
+turnos-peluqueria/
+├── docs/                    # Arquitectura, modelo de datos, guía de defensa
+└── packages/
+    ├── shared/              # Tipos, validaciones (zod), disponibilidad, cliente HTTP
+    ├── backend/             # API REST — Express + Prisma + SQLite
+    ├── desktop/             # Electron + Vite + React
+    └── mobile/              # React Native + Expo
+```
+
+Cada paquete tiene su propio README con instrucciones de uso y las
+decisiones específicas de esa capa:
+[backend](packages/backend/README.md) ·
+[desktop](packages/desktop/README.md) ·
+[mobile](packages/mobile/README.md).
+
+## Cómo correr el proyecto completo
+
+```bash
+npm install                              # instala los 4 workspaces
+
+cd packages/backend
+npm run prisma:migrate                   # crea la base y aplica el schema
+npm run seed                             # usuarios/servicios/horarios de ejemplo
+npm run dev                              # API en http://localhost:3001
+```
+
+En otras dos terminales, con el backend corriendo:
+
+```bash
+cd packages/desktop && npm run dev       # ventana de Electron
+cd packages/mobile && npm run start      # QR para Expo Go (ver su README para la IP local)
+```
+
+Usuarios de prueba (contraseña `123456` para todos):
+`duena@peluqueria.com` (dueña) · `juan@mail.com` / `lucia@mail.com` (clientes).
+
+## Stack técnico
+
+| Capa | Tecnología |
+|---|---|
+| Backend | Node.js + Express, autenticación JWT |
+| Base de datos | SQLite + Prisma ORM |
+| Desktop | Electron + Vite + React + React Router + TanStack Query |
+| Mobile | React Native + Expo + React Navigation + TanStack Query |
+| Compartido | TypeScript + Zod (`packages/shared`) |
+| Tests | Vitest (lógica de disponibilidad) |
+
+## Documentación
+
+- [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) — estructura de carpetas y
+  por qué de cada decisión de stack.
+- [docs/MODELO_DE_DATOS.md](docs/MODELO_DE_DATOS.md) — entidades, relaciones
+  y las decisiones más discutibles del modelo.
+- [docs/DEFENSA.md](docs/DEFENSA.md) — guía de estudio: qué pregunta del
+  tribunal responde cada decisión, y dónde está el código.
 
 ## Estado del proyecto
 
-**En desarrollo.**
+Los 4 paquetes están implementados y verificados (typecheck limpio, tests
+de disponibilidad en verde, backend probado end-to-end, builds de
+producción de ambos frontends exitosos). Ver
+[docs/DEFENSA.md § 11](docs/DEFENSA.md#11-qué-se-probó-y-qué-no-ser-honesto-sobre-esto-suma-no-resta)
+para el detalle de qué se verificó y qué queda pendiente de probar en un
+dispositivo real.
 
-El proyecto comenzará con las funcionalidades principales de gestión de turnos y clientes, para posteriormente incorporar herramientas avanzadas.
+## Posible evolución futura
+
+Fuera del alcance de este TP, pero quedan anotadas como posibles próximos
+pasos si el proyecto creciera más allá de la entrega académica:
+
+- Múltiples empleados y múltiples sucursales (multi-recurso).
+- Recordatorios automáticos (email/WhatsApp) y confirmación de turnos.
+- Estadísticas para el dueño (turnos por período, cancelaciones, clientes
+  frecuentes, horarios de mayor demanda).
+- Pagos online y reserva desde un link público (sin cuenta).
+- Modelo SaaS multi-negocio con planes de suscripción.
 
 ## Licencia
 
-Este proyecto es de carácter privado/comercial.
-
----
-
-**TurnosNegocio — Organizá tus turnos. Simplificá tu negocio.**
+Trabajo práctico universitario.
