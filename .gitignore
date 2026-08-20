@@ -4,6 +4,7 @@ node_modules/
 # Builds
 dist/
 dist-electron/
+out/
 release/
 build/
 *.tsbuildinfo

@@ -1,0 +1,478 @@
+:root {
+  --color-fondo: #f4f5f7;
+  --color-superficie: #ffffff;
+  --color-borde: #dfe3e8;
+  --color-texto: #1f2430;
+  --color-texto-suave: #6b7280;
+  --color-primario: #4f46e5;
+  --color-primario-hover: #4338ca;
+  --color-peligro: #dc2626;
+  --color-peligro-suave: #fee2e2;
+  --color-exito: #16a34a;
+  --color-exito-suave: #dcfce7;
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+button {
+  font: inherit;
+}
+
+input {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+/* --- Layout general --- */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout__sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--color-superficie);
+  border-right: 1px solid var(--color-borde);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__marca {
+  font-size: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.layout__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.layout__nav a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--color-texto);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.layout__nav a:hover {
+  background: var(--color-fondo);
+}
+
+.layout__nav a.active {
+  background: var(--color-primario);
+  color: white;
+}
+
+.layout__usuario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-borde);
+  font-size: 0.85rem;
+}
+
+.layout__rol {
+  color: var(--color-texto-suave);
+}
+
+.layout__contenido {
+  flex: 1;
+  padding: 2rem;
+  max-width: 860px;
+}
+
+/* --- Elementos genéricos --- */
+
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.pantalla-centrada {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ayuda {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.mensaje-error {
+  color: var(--color-peligro);
+  background: var(--color-peligro-suave);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.mensaje-ok {
+  color: var(--color-exito);
+  background: var(--color-exito-suave);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.seccion__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* --- Botones --- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--color-primario);
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--color-primario-hover);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton--secundario {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+}
+
+.boton--secundario:hover:not(:disabled) {
+  background: var(--color-borde);
+}
+
+.boton--peligro {
+  background: var(--color-peligro-suave);
+  color: var(--color-peligro);
+}
+
+.boton--peligro:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.boton--pequeno {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.acciones-rapidas {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* --- Formularios --- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 320px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--color-texto-suave);
+}
+
+.formulario--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.formulario--horizontal label {
+  flex: 1 1 140px;
+}
+
+/* --- Tarjeta de turno --- */
+
+.turno-card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.turno-card--cancelado {
+  border-left-color: var(--color-texto-suave);
+  opacity: 0.7;
+}
+
+.turno-card--completado {
+  border-left-color: var(--color-exito);
+}
+
+.turno-card__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.turno-card__fecha {
+  margin: 0.25rem 0;
+  text-transform: capitalize;
+}
+
+.turno-card__cliente,
+.turno-card__precio {
+  margin: 0.15rem 0;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.turno-card__acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.badge--confirmado {
+  background: #e0e7ff;
+  color: var(--color-primario);
+}
+
+.badge--cancelado {
+  background: #e5e7eb;
+  color: var(--color-texto-suave);
+}
+
+.badge--completado {
+  background: var(--color-exito-suave);
+  color: var(--color-exito);
+}
+
+.panel-reprogramar {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-borde);
+}
+
+/* --- Selección de servicio --- */
+
+.grilla-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.servicio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  cursor: pointer;
+  text-align: left;
+}
+
+.servicio-card span {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.servicio-card--activo {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 1px var(--color-primario);
+}
+
+/* --- Selector de horario --- */
+
+.selector-horario label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 0.85rem;
+  max-width: 200px;
+}
+
+.grilla-horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0.5rem;
+}
+
+.horario-btn {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  cursor: pointer;
+}
+
+.horario-btn:hover {
+  border-color: var(--color-primario);
+}
+
+.horario-btn--activo {
+  background: var(--color-primario);
+  color: white;
+  border-color: var(--color-primario);
+}
+
+/* --- Agenda --- */
+
+.agenda__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.segmentado {
+  display: inline-flex;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmentado button {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  background: var(--color-superficie);
+  cursor: pointer;
+}
+
+.segmentado button.activo {
+  background: var(--color-primario);
+  color: white;
+}
+
+/* --- Tabla de servicios --- */
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--color-borde);
+  font-size: 0.9rem;
+}
+
+.tabla th {
+  background: var(--color-fondo);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.tabla tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Horarios de atención --- */
+
+.franja-horario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Bloqueos --- */
+
+.lista-bloqueos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lista-bloqueos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+}
