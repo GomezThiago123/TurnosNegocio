@@ -2,7 +2,11 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    // "DOM" agrega los tipos de fetch/Response/Headers que usa api/client.ts.
+    // No trae nada que choque con Node: el cliente HTTP solo se consume desde
+    // los frontends (desktop/mobile), nunca desde el backend.
+    "lib": ["ES2022", "DOM"]
   },
   "include": ["src"]
 }
