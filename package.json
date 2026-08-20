@@ -1,0 +1,22 @@
+{
+  "name": "turnos-peluqueria",
+  "private": true,
+  "description": "Sistema de gestión de turnos para una peluquería — trabajo práctico universitario",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@turnos/shared",
+    "dev:backend": "npm run dev --workspace=@turnos/backend",
+    "dev:desktop": "npm run dev --workspace=@turnos/desktop",
+    "dev:mobile": "npm run start --workspace=@turnos/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

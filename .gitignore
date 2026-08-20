@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+dist-electron/
+release/
+build/
+*.tsbuildinfo
+
+# Backend / base de datos
+packages/backend/prisma/dev.db
+packages/backend/prisma/dev.db-journal
+*.env
+.env.local
+
+# Expo / React Native
+.expo/
+.expo-shared/
+
+# Editor / SO
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
